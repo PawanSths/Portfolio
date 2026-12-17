@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/services/auth";
 import { getPortfolioContent, savePortfolioContent } from "@/services/content-store";
 
-const allowedTypes = ["image/png", "image/jpeg", "image/webp", "image/svg+xml", "application/pdf"];
+// SVG is excluded: it can carry scripts that would run on this site's origin.
+const allowedTypes = ["image/png", "image/jpeg", "image/webp", "application/pdf"];
 
 export async function POST(request: Request) {
   try {
@@ -26,7 +27,8 @@ export async function POST(request: Request) {
 
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadsDir, { recursive: true });
-    const extension = path.extname(file.name) || typeToExtension(file.type);
+    // The extension comes from the checked type, never the uploaded name (e.g. "x.html").
+    const extension = typeToExtension(file.type);
     const safeName = `${Date.now()}-${crypto.randomUUID()}${extension}`;
     const bytes = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(path.join(uploadsDir, safeName), bytes);
@@ -57,7 +59,6 @@ function typeToExtension(type: string) {
   if (type === "image/png") return ".png";
   if (type === "image/jpeg") return ".jpg";
   if (type === "image/webp") return ".webp";
-  if (type === "image/svg+xml") return ".svg";
   if (type === "application/pdf") return ".pdf";
   return "";
 }

@@ -25,7 +25,7 @@ export function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<Tab>("profile");
   const [selectedId, setSelectedId] = useState<string>("");
   const [status, setStatus] = useState("Loading dashboard...");
-  const [login, setLogin] = useState({ email: "admin@pawan.dev", password: "" });
+  const [login, setLogin] = useState({ email: "", password: "" });
   const [authed, setAuthed] = useState(false);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function AdminDashboard() {
     });
 
     if (!response.ok) {
-      setStatus("Invalid credentials. Check .env for ADMIN_EMAIL and ADMIN_PASSWORD.");
+      setStatus("Sign-in failed.");
       return;
     }
 

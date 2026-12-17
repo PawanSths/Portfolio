@@ -1,5 +1,12 @@
+import { createHash, timingSafeEqual } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+
+// Compares in constant time so response timing doesn't reveal how much of a guess was right.
+function safeEqual(a: string, b: string) {
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(a), digest(b));
+}
 
 const cookieName = "portfolio_admin_session";
 
@@ -23,7 +30,9 @@ export async function verifyCredentials(email: string, password: string) {
     }
     return email === "admin@pawan.dev" && password === "change-this-password";
   }
-  return email === adminEmail && password === adminPassword;
+  const emailOk = safeEqual(email.trim().toLowerCase(), adminEmail.trim().toLowerCase());
+  const passwordOk = safeEqual(password, adminPassword);
+  return emailOk && passwordOk;
 }
 
 export async function createSession(email: string) {
@@ -57,7 +66,8 @@ export async function requireAdmin() {
   }
 
   try {
-    await jwtVerify(token, getSecret());
+    const { payload } = await jwtVerify(token, getSecret(), { algorithms: ["HS256"] });
+    if (payload.role !== "admin") throw new Error("Unauthorized");
   } catch {
     throw new Error("Unauthorized");
   }

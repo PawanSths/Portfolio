@@ -2,14 +2,17 @@ import { z } from "zod";
 
 const publishState = z.enum(["published", "draft"]);
 
+// Links rendered as href: only web, mail and same-site paths (no javascript: or data: URLs).
+const safeLink = z.string().regex(/^(https?:\/\/|mailto:|\/(?!\/))/i, "Use an http(s), mailto: or /path link.");
+
 export const portfolioSchema = z.object({
   profile: z.object({
     name: z.string().min(2),
     headline: z.string().min(5),
     shortBio: z.string().min(10),
     bio: z.string().min(10),
-    avatar: z.string(),
-    resumeUrl: z.string(),
+    avatar: safeLink,
+    resumeUrl: safeLink,
     email: z.string().email(),
     location: z.string().min(2),
     availability: z.string()
@@ -24,7 +27,7 @@ export const portfolioSchema = z.object({
     z.object({
       id: z.string(),
       label: z.string().min(1),
-      url: z.string().url(),
+      url: safeLink,
       icon: z.string()
     })
   ),
@@ -46,8 +49,8 @@ export const portfolioSchema = z.object({
       description: z.string().min(10),
       stack: z.array(z.string()),
       image: z.string(),
-      liveUrl: z.string().url().optional().or(z.literal("")),
-      repoUrl: z.string().url().optional().or(z.literal("")),
+      liveUrl: safeLink.optional().or(z.literal("")),
+      repoUrl: safeLink.optional().or(z.literal("")),
       featured: z.boolean(),
       status: publishState
     })

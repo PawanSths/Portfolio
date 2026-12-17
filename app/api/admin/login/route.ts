@@ -19,12 +19,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Email and password are required." }, { status: 400 });
   }
 
-  const valid = await verifyCredentials(email, password);
-
-  if (!valid) {
+  if (email.length > 254 || password.length > 256) {
     return NextResponse.json({ message: "Invalid admin credentials." }, { status: 401 });
   }
 
-  await createSession(email);
-  return NextResponse.json({ ok: true });
+  try {
+    const valid = await verifyCredentials(email, password);
+
+    if (!valid) {
+      return NextResponse.json({ message: "Invalid admin credentials." }, { status: 401 });
+    }
+
+    await createSession(email);
+    return NextResponse.json({ ok: true });
+  } catch {
+    // Missing ADMIN_EMAIL, ADMIN_PASSWORD or AUTH_SECRET: fail closed without detail.
+    return NextResponse.json({ message: "Admin sign-in is unavailable." }, { status: 503 });
+  }
 }

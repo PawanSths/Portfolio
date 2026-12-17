@@ -23,11 +23,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { name, email, message } = body;
+    const body = await request.json().catch(() => null);
+    const { name, email, message } = body ?? {};
 
-    if (!name || !email || !message) {
+    if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string" || !name.trim() || !email.trim() || !message.trim()) {
       return NextResponse.json({ message: "All fields are required." }, { status: 400 });
+    }
+
+    if (name.length > 100 || email.length > 254 || message.length > 5000) {
+      return NextResponse.json({ message: "Your message is too long." }, { status: 400 });
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -47,7 +51,7 @@ export async function POST(request: Request) {
       from: "Portfolio <onboarding@resend.dev>",
       to,
       replyTo: email,
-      subject: `Portfolio Contact: ${name}`,
+      subject: `Portfolio Contact: ${name.replace(/[\r\n]+/g, " ")}`,
       text: `From: ${name} <${email}>\n\n${message}`,
       html: `<p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p><hr/><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
     });
