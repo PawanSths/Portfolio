@@ -3,7 +3,6 @@
 import { ArrowDown, ArrowUp, Eye, ImagePlus, LogOut, Plus, Save, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { Achievement, Certification, PortfolioContent, Project, Skill, SocialLink, TimelineEntry } from "@/types/content";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 type Tab = "profile" | "projects" | "skills" | "education" | "experience" | "achievements" | "certifications" | "socials" | "settings" | "media";
 type EditableItem = Project | Skill | TimelineEntry | Achievement | Certification | SocialLink;
@@ -93,7 +92,6 @@ export function AdminDashboard() {
         <div className="container section">
           <form className="panel contact-form" onSubmit={submitLogin} style={{ maxWidth: 460, margin: "0 auto" }}>
             <div className="nav-actions" style={{ justifyContent: "flex-end", marginBottom: 8 }}>
-              <ThemeToggle />
             </div>
             <p className="eyebrow">Portfolio Admin</p>
             <h1>Login</h1>
@@ -141,7 +139,6 @@ export function AdminDashboard() {
               <h1>{content.profile.name}</h1>
             </div>
             <div className="nav-actions">
-              <ThemeToggle />
               <a className="button" href="/" target="_blank">
                 <Eye size={18} /> Preview
               </a>

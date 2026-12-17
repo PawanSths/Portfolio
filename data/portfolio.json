@@ -3,8 +3,8 @@
     "name": "Pawan Shrestha",
     "headline": "Computer engineer. I build models and software that measure the real world.",
     "shortBio": "Recent Computer Engineering graduate with a strong foundation in full-stack web development, machine learning, and AI systems.",
-    "bio": "I'm Pawan Shrestha, a Computer Engineering graduate from Nepal Engineering College. I spent my final year training a U-Net on satellite imagery to forecast urban sprawl across Kathmandu, Pokhara, and Hyderabad, it hit 85% accuracy on land-classification. I also build practical web apps end to end: a complaint-reporting platform for city maintenance and a music-sharing social app. I write Python, and I care about models that hold up outside a Jupyter notebook: real data pipelines, real APIs, real deployments. I'm looking for a junior role in software engineering, ML, or data science where I can do that work for a product with users.",
-    "avatar": "/images/pawan-avatars.jpg",
+    "bio": "I'm Pawan, a Computer Engineering graduate from Nepal Engineering College, based in Bhaktapur, Nepal. I've worked on a mix of software and machine learning projects, from predicting urban growth in the Kathmandu Valley using satellite imagery to building applications for everyday problems. For my final-year project, I worked with two classmates to develop a U-Net and ConvLSTM model that maps urban expansion using Sentinel-2 satellite images and predicts possible growth up to 2030.\n\nI also spent six months as a Web Development Intern at Aramex, where I worked with React and helped improve their customer portal. Outside my academic and internship work, I've built projects ranging from a civic reporting platform and an event app with live chat to a diet tracker, an AI-powered invoice reader, and a physics-based Roblox game. I enjoy learning by building, figuring out how things work, and turning ideas into something people can actually use.",
+    "avatar": "/images/pawan-portrait.jpg",
     "resumeUrl": "/resume/Pawan_Shrestha_CV.pdf",
     "email": "pawanshrestha0702@gmail.com",
     "location": "Bhaktapur, Nepal",
@@ -48,11 +48,18 @@
   ],
   "skills": [
     {
-      "id": "9880a9e9-3811-4e99-923f-50dc15ceb1c9",
-      "name": "MongoDB",
-      "category": "Databases",
-      "level": 70,
-      "featured": false,
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "level": 92,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Languages",
+      "featured": true,
       "status": "published"
     },
     {
@@ -64,10 +71,24 @@
       "status": "published"
     },
     {
-      "id": "python",
-      "name": "Python",
+      "id": "sql",
+      "name": "SQL",
       "category": "Languages",
-      "level": 92,
+      "level": 78,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "c",
+      "name": "C#",
+      "category": "Languages",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "luau",
+      "name": "Luau",
+      "category": "Languages",
       "featured": true,
       "status": "published"
     },
@@ -90,71 +111,143 @@
     {
       "id": "react",
       "name": "React",
-      "category": "Frameworks & Libraries",
+      "category": "Frontend",
       "level": 74,
       "featured": true,
       "status": "published"
     },
     {
-      "id": "pandas",
-      "name": "Pandas",
-      "category": "Frameworks & Libraries",
-      "level": 88,
+      "id": "next-js",
+      "name": "Next.js",
+      "category": "Frontend",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "numpy",
-      "name": "NumPy",
-      "category": "Frameworks & Libraries",
-      "level": 85,
+      "id": "vite",
+      "name": "Vite",
+      "category": "Frontend",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "sql",
-      "name": "SQL",
-      "category": "Databases",
-      "level": 78,
+      "id": "tailwind-css",
+      "name": "Tailwind CSS",
+      "category": "Frontend",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "vscode",
-      "name": "VS Code",
-      "category": "Developer Tools",
-      "level": 90,
+      "id": "material-ui",
+      "name": "Material UI",
+      "category": "Frontend",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "git",
-      "name": "Git",
-      "category": "Developer Tools",
-      "level": 82,
+      "id": "leaflet",
+      "name": "Leaflet",
+      "category": "Frontend",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "github",
-      "name": "GitHub",
-      "category": "Developer Tools",
-      "level": 82,
+      "id": "node-js",
+      "name": "Node.js",
+      "category": "Backend & APIs",
       "featured": true,
       "status": "published"
     },
     {
-      "id": "notebook",
-      "name": "Jupyter Notebook",
-      "category": "Developer Tools",
-      "level": 86,
+      "id": "express",
+      "name": "Express",
+      "category": "Backend & APIs",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "fastify",
+      "name": "Fastify",
+      "category": "Backend & APIs",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Backend & APIs",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "socket-io",
+      "name": "Socket.IO",
+      "category": "Backend & APIs",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs",
+      "category": "Backend & APIs",
+      "level": 80,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Databases & Cloud",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "9880a9e9-3811-4e99-923f-50dc15ceb1c9",
+      "name": "MongoDB",
+      "category": "Databases & Cloud",
+      "level": 70,
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "Databases & Cloud",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "prisma",
+      "name": "Prisma",
+      "category": "Databases & Cloud",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "Databases & Cloud",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "category": "Databases & Cloud",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "Databases & Cloud",
       "featured": true,
       "status": "published"
     },
     {
       "id": "ml",
       "name": "Machine Learning",
-      "category": "Concepts",
+      "category": "Machine Learning & Data",
       "level": 82,
       "featured": true,
       "status": "published"
@@ -162,16 +255,161 @@
     {
       "id": "data-science",
       "name": "Data Science",
-      "category": "Concepts",
+      "category": "Machine Learning & Data",
       "level": 84,
       "featured": true,
       "status": "published"
     },
     {
-      "id": "rest-apis",
-      "name": "REST APIs",
-      "category": "Concepts",
-      "level": 80,
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "tensorflow-keras",
+      "name": "TensorFlow / Keras",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "Machine Learning & Data",
+      "level": 88,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "Machine Learning & Data",
+      "level": 85,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "streamlit",
+      "name": "Streamlit",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "plotly",
+      "name": "Plotly",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "category": "Machine Learning & Data",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "notebook",
+      "name": "Jupyter Notebook",
+      "category": "Machine Learning & Data",
+      "level": 86,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "Tools & Testing",
+      "level": 82,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "Tools & Testing",
+      "level": 82,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "category": "Tools & Testing",
+      "level": 90,
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "Tools & Testing",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "Tools & Testing",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "Tools & Testing",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "category": "Tools & Testing",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "net-maui",
+      "name": ".NET MAUI",
+      "category": "Mobile & Games",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "roblox-studio",
+      "name": "Roblox Studio",
+      "category": "Mobile & Games",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "id": "rojo",
+      "name": "Rojo",
+      "category": "Mobile & Games",
       "featured": true,
       "status": "published"
     }
@@ -345,7 +583,6 @@
       "summary": "Explored core concepts of artificial intelligence, ethical considerations, prompt engineering techniques, and practical strategies for utilizing generative AI.",
       "status": "published"
     }
-   
   ],
   "media": []
 }

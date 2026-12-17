@@ -13,3 +13,7 @@ public/uploads/*
 npm-debug.log*
 *.log
 *.tsbuildinfo
+
+# Local working files
+PROJECT_DISCOVERY.md
+/Portfolio image.jpeg

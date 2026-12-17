@@ -32,8 +32,8 @@ export const portfolioSchema = z.object({
     z.object({
       id: z.string(),
       name: z.string().min(1),
-      category: z.enum(["Languages", "Frameworks & Libraries", "Databases", "Developer Tools", "Concepts"]),
-      level: z.number().min(1).max(100),
+      category: z.enum(["Languages", "Frontend", "Backend & APIs", "Machine Learning & Data", "Databases & Cloud", "Tools & Testing", "Mobile & Games", "Frameworks & Libraries", "Databases", "Developer Tools", "Concepts"]),
+      level: z.number().min(1).max(100).optional(),
       featured: z.boolean(),
       status: publishState
     })

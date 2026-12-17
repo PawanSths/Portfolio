@@ -1,228 +1,293 @@
 import Image from "next/image";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Sparkles, ExternalLink } from "lucide-react";
-import { HeroActions } from "@/components/hero-actions";
-import { CodeSnippet } from "@/components/code-snippet";
-import { ProjectCarousel } from "@/components/project-carousel";
-import { SkillOrbit } from "@/components/skill-orbit";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Radio, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { CopyEmail } from "@/components/observatory/copy-email";
+import { GravityNav } from "@/components/observatory/gravity-nav";
+import { HeroBackdrop } from "@/components/observatory/hero-backdrop";
+import { ScrollLink } from "@/components/observatory/scroll-link";
+import { SkillConstellations } from "@/components/observatory/skill-constellations";
+import { SolarSystem } from "@/components/observatory/solar-system";
+import { projects } from "@/data/projects";
 import { getPortfolioContent, publishedOnly } from "@/services/content-store";
-import { FadeInStagger, FadeInItem } from "@/components/page-transition";
 import { groupBy } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
+const socialIcon = { github: Github, linkedin: Linkedin, mail: Mail } as const;
+
+// Placeholder or malformed credential links are hidden rather than shown as broken buttons.
+function isRealCredential(url: string) {
+  try {
+    const { protocol, hostname } = new URL(url);
+    return (protocol === "https:" || protocol === "http:") && !/(^|\.)example\.(com|org|net)$/.test(hostname);
+  } catch {
+    return false;
+  }
+}
+
 export default async function HomePage() {
   const content = publishedOnly(await getPortfolioContent());
   const skillGroups = groupBy(content.skills, (skill) => skill.category);
+  const [firstName, ...rest] = content.profile.name.split(" ");
+  const finalYear = projects[0];
 
   return (
-    <div className="page-home">
-      <section id="home" className="home-hero">
-        <div className="home-hero-content">
-          <h1 className="home-title">
-            {content.profile.name.split(" ")[0]} <span>{content.profile.name.split(" ").slice(1).join(" ")}</span>
+    <div className="observatory">
+      <section id="home" className="hero" aria-labelledby="hero-title">
+        <HeroBackdrop />
+        <div className="hero-inner">
+          <p className="hud-line">
+            <span className="hud-dot" aria-hidden="true" /> Personal observatory · {content.profile.location}
+          </p>
+          <h1 id="hero-title" className="hero-title">
+            <span>{firstName}</span> <span className="hero-title-last">{rest.join(" ")}</span>
           </h1>
-          <p className="lead claim">Built a U-Net model predicting urban sprawl across 3 Nepali cities at 85% accuracy.</p>
-          <p className="lead sub">{content.profile.shortBio}</p>
-          <HeroActions resumeUrl={content.profile.resumeUrl} />
-          <div className="social-row">
-            {content.socials.map((social) => (
-              <a className="button social" href={social.url} key={social.id} target={social.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                {social.icon === "github" && <Github size={17} />}
-                {social.icon === "linkedin" && <Linkedin size={17} />}
-                {social.icon === "mail" && <Mail size={17} />}
-                {social.label}
+          <p className="hero-role">
+            <span>Computer Engineering Graduate</span>
+            <span aria-hidden="true">|</span>
+            <span>Software Development</span>
+            <span aria-hidden="true">|</span>
+            <span>Machine Learning and AI</span>
+          </p>
+          <p className="hero-bio">{content.profile.shortBio}</p>
+          <div className="hero-actions">
+            <ScrollLink to="observatory" className="button primary lg">
+              View Projects
+            </ScrollLink>
+            <a className="button lg" href={content.profile.resumeUrl} download>
+              <Download size={18} /> Download Resume
+            </a>
+          </div>
+          <ul className="hero-socials" aria-label="Elsewhere">
+            {content.socials.map((social) => {
+              const Icon = socialIcon[social.icon as keyof typeof socialIcon] ?? ExternalLink;
+              const external = social.url.startsWith("http");
+              return (
+                <li key={social.id}>
+                  <a href={social.url} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+                    <Icon size={17} aria-hidden="true" />
+                    {social.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <ScrollLink to="observatory" className="scroll-cue">
+          <span>Eight projects in orbit</span>
+          <ArrowDown size={16} aria-hidden="true" />
+        </ScrollLink>
+      </section>
+
+      <section id="observatory" className="obs-section solar-section" aria-labelledby="observatory-title">
+        <span id="projects" className="anchor-alias" aria-hidden="true" />
+        <div className="section-head">
+          <p className="eyebrow">Projects · the solar system</p>
+          <h2 id="observatory-title">Eight worlds, each one a project I built.</h2>
+          <p className="section-lead">
+            Orbits run in the order the work began: my final-year urban sprawl model sits closest to the star, the Roblox game I finished this month sits furthest out. Hover a planet to read about it, click to fly in.
+          </p>
+        </div>
+        <SolarSystem projects={projects} />
+      </section>
+
+      <section id="navigate" className="obs-section gravity-section" aria-labelledby="navigate-title">
+        <div className="section-head centered">
+          <p className="eyebrow">The rest of the observatory</p>
+          <h2 id="navigate-title">Pick a destination.</h2>
+        </div>
+        <GravityNav />
+      </section>
+
+      <section id="about" className="obs-section" aria-labelledby="about-title">
+        <div className="section-head">
+          <p className="eyebrow">About · mission log</p>
+          <h2 id="about-title">I enjoy building things that solve real problems.</h2>
+        </div>
+        <div className="about-grid">
+          <div className="about-portrait">
+            <Image src={content.profile.avatar} alt={`${content.profile.name} portrait`} width={520} height={520} unoptimized />
+            <ul className="about-facts">
+              <li>
+                <MapPin size={14} aria-hidden="true" /> {content.profile.location}
+              </li>
+              <li>
+                <Sparkles size={14} aria-hidden="true" /> {content.profile.availability}
+              </li>
+            </ul>
+          </div>
+          <div>
+            {content.profile.bio.split(/\n\s*\n/).map((paragraph, i) => (
+              <p key={i} className="about-bio">
+                {paragraph}
+              </p>
+            ))}
+            <ol className="mission-log">
+              {content.education.map((e) => (
+                <li key={e.id}>
+                  <span className="log-date">
+                    {e.startDate} – {e.endDate}
+                  </span>
+                  <span className="log-entry">
+                    <strong>{e.title}</strong>, {e.organization}
+                  </span>
+                </li>
+              ))}
+              {content.experience.map((e) => (
+                <li key={e.id}>
+                  <span className="log-date">
+                    {e.startDate} – {e.endDate}
+                  </span>
+                  <span className="log-entry">
+                    <strong>{e.title}</strong>, {e.organization}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" className="obs-section" aria-labelledby="skills-title">
+        <div className="section-head">
+          <p className="eyebrow">Skills · constellations</p>
+          <h2 id="skills-title">Tools I reach for, and where I&rsquo;ve used them.</h2>
+          <p className="section-lead">Everything I’ve built with, grouped into constellations. A brighter star appears in more of the eight projects; select one to see which.</p>
+        </div>
+        <SkillConstellations
+          groups={Object.fromEntries(Object.entries(skillGroups).map(([k, v]) => [k, v.map((s) => ({ id: s.id, name: s.name }))]))}
+          projects={projects}
+        />
+      </section>
+
+      <section id="experience" className="obs-section" aria-labelledby="experience-title">
+        <div className="section-head">
+          <p className="eyebrow">Experience · mission history</p>
+          <h2 id="experience-title">Where I&rsquo;ve worked.</h2>
+        </div>
+        <ol className="missions">
+          {content.experience.map((entry, i) => (
+            <li className="mission" key={entry.id}>
+              <span className="mission-patch" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p className="mission-date">
+                  {entry.startDate} – {entry.endDate} · {entry.location}
+                </p>
+                <h3>{entry.title}</h3>
+                <p className="mission-org">{entry.organization}</p>
+                <p>{entry.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="education" className="obs-section" aria-labelledby="education-title">
+        <div className="section-head">
+          <p className="eyebrow">Education · academic archive</p>
+          <h2 id="education-title">Four years of engineering, one thesis.</h2>
+        </div>
+        <div className="archive">
+          {[...content.education].reverse().map((entry, i) => (
+            <article className="archive-card" key={entry.id}>
+              <p className="archive-index">Record {String(i + 1).padStart(2, "0")}</p>
+              <h3>{entry.title}</h3>
+              <p className="archive-org">
+                {entry.organization} · {entry.location}
+              </p>
+              <p className="archive-dates">
+                {entry.startDate} – {entry.endDate}
+              </p>
+              <p>{entry.summary}</p>
+              {/thesis/i.test(entry.summary) && (
+                <Link href={`/projects/${finalYear.slug}`} className="archive-link">
+                  Visit the thesis world <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="certifications" className="obs-section" aria-labelledby="certifications-title">
+        <div className="section-head">
+          <p className="eyebrow">Certifications · credentials</p>
+          <h2 id="certifications-title">Courses that changed how I build.</h2>
+        </div>
+        <ul className="cred-list">
+          {content.certifications.map((cert) => (
+            <li className="cred" key={cert.id}>
+              <div className="cred-head">
+                <span>{cert.issuer}</span>
+                <span>{cert.date}</span>
+              </div>
+              <h3>{cert.title}</h3>
+              <p>{cert.summary}</p>
+              {isRealCredential(cert.credentialUrl) ? (
+                <a className="cred-link" href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                  Verify credential <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="cred-missing">Verification link not published</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" className="obs-section contact-section" aria-labelledby="contact-title">
+        <div className="signal" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <Radio size={22} />
+        </div>
+        <div className="section-head centered">
+          <p className="eyebrow">Contact · open a channel</p>
+          <h2 id="contact-title">Let&rsquo;s talk about a role, a project or a dataset.</h2>
+        </div>
+        <div className="contact-grid">
+          <div className="transmit">
+            <p className="transmit-label">Direct line</p>
+            <a className="transmit-email" href={`mailto:${content.profile.email}`}>
+              {content.profile.email}
+            </a>
+            <div className="transmit-actions">
+              <CopyEmail email={content.profile.email} />
+              <a className="button primary" href={`mailto:${content.profile.email}`}>
+                <Mail size={16} /> Write an email
               </a>
-            ))}
-          </div>
-        </div>
-        <div className="home-hero-visual">
-          <CodeSnippet />
-        </div>
-      </section>
-
-      <section id="about" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">About Me</p>
-            <h1>I build machine learning models and turn them into full-stack applications.</h1>
-          </div>
-
-          <div className="about-layout">
-            <div className="about-image-wrapper">
-              <div className="about-image-accent" />
-              <Image
-                src={content.profile.avatar}
-                alt={`${content.profile.name} portrait`}
-                width={520}
-                height={520}
-                className="about-image"
-                unoptimized
-              />
-              <div className="about-details">
-                <div className="about-detail">
-                  <MapPin size={13} />
-                  <span>{content.profile.location}</span>
-                </div>
-                <div className="about-detail">
-                  <Sparkles size={13} />
-                  <span>{content.profile.availability}</span>
-                </div>
-              </div>
             </div>
-
-            <div className="about-text">
-              <p className="about-bio">{content.profile.bio}</p>
-              <div className="about-highlights">
-                <FadeInStagger delay={0.1}>
-                  <FadeInItem>
-                    <div className="highlight-card">
-                      <strong>Built</strong>
-                      <span>U-Net for urban sprawl — 85% accuracy</span>
-                    </div>
-                  </FadeInItem>
-                  <FadeInItem>
-                    <div className="highlight-card">
-                      <strong>Languages</strong>
-                      <span>Python, TypeScript</span>
-                    </div>
-                  </FadeInItem>
-                  <FadeInItem>
-                    <div className="highlight-card">
-                      <strong>Pipeline</strong>
-                      <span>pandas → TensorFlow → deployed API</span>
-                    </div>
-                  </FadeInItem>
-                </FadeInStagger>
-              </div>
-            </div>
+            <ul className="transmit-links">
+              {content.socials
+                .filter((s) => s.icon !== "mail")
+                .map((s) => {
+                  const Icon = socialIcon[s.icon as keyof typeof socialIcon] ?? ExternalLink;
+                  return (
+                    <li key={s.id}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        <Icon size={16} aria-hidden="true" /> {s.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              <li>
+                <a href={content.profile.resumeUrl} download>
+                  <Download size={16} aria-hidden="true" /> Resume (PDF)
+                </a>
+              </li>
+            </ul>
           </div>
+          <ContactForm />
         </div>
       </section>
 
-      <section id="skills" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Skills</p>
-            <h1>Tools I reach for when the work is real.</h1>
-          </div>
-          <SkillOrbit groups={skillGroups} />
-        </div>
-      </section>
-
-      <section id="projects" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Projects</p>
-            <h1>Some of my projects</h1>
-          </div>
-          <ProjectCarousel projects={content.projects} />
-        </div>
-      </section>
-
-      <section id="experience" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Experience</p>
-            <h1>Where I have worked</h1>
-          </div>
-          <div className="timeline">
-            {content.experience.map((entry) => (
-              <FadeInItem key={entry.id}>
-                <article className="timeline-item">
-                  <div className="timeline-dot" />
-                  <div className="timeline-date">{entry.startDate} — {entry.endDate}</div>
-                  <div className="timeline-content">
-                    <h3>{entry.title}</h3>
-                    <p className="timeline-org">{entry.organization} · {entry.location}</p>
-                    <p>{entry.summary}</p>
-                  </div>
-                </article>
-              </FadeInItem>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="education" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Education</p>
-            <h1>Four years of engineering, one thesis.</h1>
-          </div>
-          <div className="edu-grid">
-            {content.education.map((entry) => (
-              <FadeInItem key={entry.id}>
-                <article className="edu-card">
-                  <div className="edu-card-top">
-                    <span className="edu-degree">{entry.title}</span>
-                    <span className="edu-years">{entry.startDate} — {entry.endDate}</span>
-                  </div>
-                  <h3>{entry.organization}</h3>
-                  <p className="edu-loc">{entry.location}</p>
-                  <p>{entry.summary}</p>
-                </article>
-              </FadeInItem>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="certifications" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Certifications</p>
-            <h1>Courses that changed how I build.</h1>
-          </div>
-          <div className="cert-grid">
-            {content.certifications.map((cert) => (
-              <FadeInItem key={cert.id}>
-                <article className="cert-card">
-                  <div className="cert-header">
-                    <div className="cert-issuer">{cert.issuer}</div>
-                    <div className="cert-date">{cert.date}</div>
-                  </div>
-                  <h3>{cert.title}</h3>
-                  <p>{cert.summary}</p>
-                  {cert.credentialUrl && (
-                    <a className="cert-link" href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
-                      Verify on {cert.issuer} <ExternalLink size={14} />
-                    </a>
-                  )}
-                </article>
-              </FadeInItem>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="section-reveal">
-        <div className="page-content">
-          <div className="page-header">
-            <p className="eyebrow">Contact</p>
-            <h1>Let&rsquo;s build something together.</h1>
-          </div>
-          <div className="contact-layout">
-            <div className="contact-info">
-              <p className="lead">Have a project, a role, or an idea you&rsquo;d like to talk about? I&rsquo;d love to hear from you.</p>
-              <div className="contact-details">
-                <div className="contact-detail">
-                  <Mail size={18} />
-                  <a href={`mailto:${content.profile.email}`}>{content.profile.email}</a>
-                </div>
-                <div className="contact-detail">
-                  <MapPin size={18} />
-                  <span>{content.profile.location}</span>
-                </div>
-              </div>
-              <a className="button primary lg" href={`mailto:${content.profile.email}`}>
-                Email me directly <ArrowUpRight size={18} />
-              </a>
-            </div>
-            <ContactForm />
-          </div>
-        </div>
-      </section>
+      <footer className="site-footer">
+        <p>© {new Date().getFullYear()} {content.profile.name}</p>
+      </footer>
     </div>
   );
 }

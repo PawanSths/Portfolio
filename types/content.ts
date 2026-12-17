@@ -10,8 +10,19 @@ export type SocialLink = {
 export type Skill = {
   id: string;
   name: string;
-  category: "Languages" | "Frameworks & Libraries" | "Databases" | "Developer Tools" | "Concepts";
-  level: number;
+  category:
+    | "Languages"
+    | "Frontend"
+    | "Backend & APIs"
+    | "Machine Learning & Data"
+    | "Databases & Cloud"
+    | "Tools & Testing"
+    | "Mobile & Games"
+    | "Frameworks & Libraries"
+    | "Databases"
+    | "Developer Tools"
+    | "Concepts";
+  level?: number;
   featured: boolean;
   status: PublishState;
 };
